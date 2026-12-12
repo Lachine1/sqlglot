@@ -6208,6 +6208,15 @@ MATCH_RECOGNIZE (
         self.validate_identity("SHOW INDEXES IN TABLE STARTS WITH 'SYS_' LIMIT 10")
         self.validate_identity("SHOW INDEXES IN TABLE LIMIT 10")
 
+        # An unqualified scope defaults to SCHEMA, matching SHOW TABLES / SHOW UNIQUE KEYS
+        self.validate_identity("SHOW INDEXES IN my_schema", "SHOW INDEXES IN SCHEMA my_schema")
+        self.validate_identity(
+            "SHOW INDEXES IN my_db.my_schema", "SHOW INDEXES IN SCHEMA my_db.my_schema"
+        )
+
+        ast = parse_one("SHOW INDEXES IN my_schema", read="snowflake")
+        self.assertEqual(ast.args["scope_kind"], "SCHEMA")
+
     def test_show_primary_keys(self):
         self.validate_identity("SHOW PRIMARY KEYS")
         self.validate_identity("SHOW PRIMARY KEYS IN ACCOUNT")

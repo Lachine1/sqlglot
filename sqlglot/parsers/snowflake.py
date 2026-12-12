@@ -938,6 +938,7 @@ class SnowflakeParser(parser.Parser):
         "SEQUENCES",
         "UNIQUE KEYS",
         "IMPORTED KEYS",
+        "INDEXES",
     }
 
     SEMANTIC_KINDS: t.ClassVar = {
